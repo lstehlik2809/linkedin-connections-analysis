@@ -14,7 +14,10 @@ function dateOf(s,us){
   let [d,m,y]=a;
   if(d.length===4 && /^\d+$/.test(d))[d,y]=[y,d];
   else if(/^[a-z]/.test(d)||us && /^\d+$/.test(m)&&+d<=12)[m,d]=[d,m];
-  if(/^[a-z]/.test(m))m=months.findIndex(x=>x.toLowerCase()===m.slice(0,3))+1;
+  if(/^[a-z]/.test(m)){
+    const full='january february march april may june july august september october november december'.split(' ');
+    m=full.findIndex(x=>x===m||x.slice(0,3)===m||m==='sept'&&x==='september')+1;
+  }
   if(!/^\d{4}$/.test(y)||+y<1900||+y>2100||!/^\d{1,2}$/.test(d))return null;
   const dt=new Date(Date.UTC(+y,m-1,+d));
   return dt.getUTCMonth()===m-1 && dt.getUTCDate()===+d?dt:null;

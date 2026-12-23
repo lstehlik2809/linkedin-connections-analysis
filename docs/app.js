@@ -16,7 +16,7 @@ function bind(container,action){
 function run(csv,sample){
   data=parse(csv);
   tab=period=0;mode=1;limit=[20,20,20,20];
-  $('#source').textContent=(sample?'Synthetic sample':'Imported CSV')+'  ·  '+fmt(data.records.length)+' connections'+(data.missing?'  ·  '+fmt(data.missing)+' without a valid date':'');
+  $('#source').textContent=(sample?'Synthetic sample':'Imported CSV')+'  ·  '+fmt(data.records.length)+(data.records.length===1?' connection':' connections')+(data.missing?'  ·  '+fmt(data.missing)+' without a valid date':'');
   $('#reset').hidden=sample;
   $('#error').textContent='';
   $('.tabs').innerHTML=buttons(tabs,tab);
@@ -88,7 +88,7 @@ function draw(){
     $('#point').setAttribute('cx',x);$('#point').setAttribute('cy',y);
     for(const a of ['x1','x2'])$('#guide').setAttribute(a,x);
     $('#guide').setAttribute('y1',y);
-    $('#read').innerHTML='<b>'+fmt(n)+'</b> connections by '+date(t);
+    $('#read').innerHTML='<b>'+fmt(n)+'</b> '+(n===1?'connection':'connections')+' by '+date(t);
     el.setAttribute('aria-valuenow',index+1);el.setAttribute('aria-valuetext',$('#read').textContent);
   }
   show(line.length-1);
