@@ -71,7 +71,7 @@ function draw(){
   let svg='<svg aria-hidden="true" width="100%" height="'+H+'">';
   for(let i=0;i<=4;i++){
     const y=Y(i*unit);
-    svg+='<path stroke="#dbe4e3" d="M'+L+' '+y+'H'+R+'"/><text x="'+(L-8)+'" y="'+(y+4)+'" text-anchor="end">'+fmt(i*unit)+'</text>';
+    svg+='<path stroke="#dfe6ea" d="M'+L+' '+y+'H'+R+'"/><text x="'+(L-8)+'" y="'+(y+4)+'" text-anchor="end">'+fmt(i*unit)+'</text>';
   }
   let last=-100;
   for(const [year] of data.annual){
@@ -79,8 +79,8 @@ function draw(){
     if(x-last<48)continue;
     last=x;svg+='<text x="'+x+'" y="285" text-anchor="middle">'+year+'</text>';
   }
-  el.innerHTML=svg+`<path d="${path} V${B} H${pts[0][0]} Z" fill="#e1f3ee"/><path d="${path}" stroke="#08786c" stroke-width="3" fill="none"/>
-    <line stroke="#b5481b" stroke-dasharray="4 4" id="guide" y2="${B}"/><circle id="point" r="6" fill="#c65327" stroke="white" stroke-width="2"/></svg>`;
+  el.innerHTML=svg+`<path d="${path} V${B} H${pts[0][0]} Z" fill="#e5f1f5"/><path d="${path}" stroke="#155d73" stroke-width="3" fill="none"/>
+    <line stroke="#ad491c" stroke-dasharray="4 4" id="guide" y2="${B}"/><circle id="point" r="6" fill="#ad491c" stroke="white" stroke-width="2"/></svg>`;
   let index;
   function show(i){
     index=Math.max(0,Math.min(i,line.length-1));
